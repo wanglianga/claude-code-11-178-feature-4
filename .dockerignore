@@ -1,9 +1,9 @@
 .git
 .gitignore
-fixture-src
 reports
 verify/node_modules
 verify/**/node_modules
+node_modules
 **/__pycache__
 *.pyc
 *.pyo

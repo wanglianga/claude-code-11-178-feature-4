@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>会后回访 · 双屏沟通工具</title>
+<style>
+  :root{
+    --ink:#1f2733; --muted:#66707d; --line:#d8dee8; --bg:#f4f6fa; --card:#ffffff;
+    --brand:#1859a3; --brand-dark:#12447d; --ok:#1c7a43; --warn:#b3541e;
+    --quote-bg:#e8f1ff; --quote-line:#1859a3;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important;}
+  html,body{margin:0;padding:0}
+  body{font:16px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);background:var(--bg);}
+  main#app{max-width:860px;margin:0 auto;padding:12px 12px 48px;}
+  h1{font-size:20px;margin:6px 0 2px;}
+  h2{font-size:15px;margin:12px 0 6px;color:var(--muted);}
+  button,input{font:inherit;}
+  button{min-height:40px;padding:7px 12px;margin:3px;border:1px solid var(--line);border-radius:10px;
+         background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;}
+  button:hover{border-color:var(--brand);}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;}
+  button:disabled{opacity:.55;cursor:not-allowed;}
+  input[type=text],input:not([type]){min-height:40px;padding:7px 10px;border:1px solid var(--line);
+         border-radius:10px;background:#fff;min-width:0;}
+  output{display:block;min-height:22px;margin:6px 0;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:12px;}
+  .topline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .topline input#query{flex:1;min-width:160px;}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;
+         background:#e8f1ff;color:var(--brand);}
+  .badge.peer{background:#e2f4f0;color:#0f6b5c;}
+  /* 结果窗口：定高滚动 + 虚拟化，整个查看期间窗口内最多挂载 80 条实际结果 */
+  #resultWindow{height:336px;overflow-y:auto;position:relative;border:1px solid var(--line);
+                border-radius:12px;background:#fff;touch-action:pan-y;}
+  #resultSpacer{position:relative;width:100%;}
+  #results{position:absolute;left:0;right:0;top:0;margin:0;padding:0;list-style:none;}
+  #results li{height:48px;display:flex;align-items:center;padding:0 10px;gap:8px;}
+  #results li:nth-child(odd){background:#f8fafd;}
+  #results li.selected{outline:2px solid var(--brand);outline-offset:-2px;background:var(--quote-bg);}
+  #results button{flex:1;text-align:left;min-height:40px;margin:0;border:none;background:transparent;
+         padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #results .tag{flex:none;font-size:12px;font-weight:700;color:var(--warn);border:1px solid #e0a483;
+         border-radius:999px;padding:1px 8px;}
+  .pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;}
+  .pager .hint{color:var(--muted);font-size:13px;margin-left:auto;}
+  #selected{border:1px dashed var(--brand);border-radius:10px;padding:8px 10px;background:#f7faff;
+            min-height:44px;white-space:pre-wrap;word-break:break-all;}
+  #selected .row{margin:2px 0;}
+  #selected .orig{color:var(--muted);font-size:14px;}
+  ol#references,ol#peerReferences{margin:6px 0 0;padding-left:22px;}
+  ol#references li,ol#peerReferences li{padding:3px 0;overflow-wrap:anywhere;}
+  .ref-card{border:1px solid var(--line);border-left:4px solid var(--quote-line);background:var(--quote-bg);
+            border-radius:0 10px 10px 0;padding:6px 10px;margin:4px 0;list-style:none;}
+  .ref-meta{font-size:12px;color:var(--muted);}
+  .empty-note{color:#9aa4b2;font-size:14px;}
+  .status-line{font-size:13px;color:var(--muted);min-height:20px;}
+  @media (max-width:480px){
+    main#app{padding:10px 8px 40px;}
+    h1{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

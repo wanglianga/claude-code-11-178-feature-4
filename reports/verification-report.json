@@ -1,1448 +1,631 @@
 {
-  "question_id": "178",
-  "startedAt": "2026-12-09T03:18:01.484Z",
-  "durationMs": 14196,
+  "question_id": "178-4",
+  "startedAt": "2026-12-09T05:35:16.723Z",
+  "durationMs": 3953,
   "server": {
-    "base": "http://127.0.0.1:35673",
+    "base": "http://127.0.0.1:37849",
     "spawned": true,
-    "log": "/workspace/178/reports/server-requests.jsonl"
+    "log": "/workspace/178-feature-4/reports/server-requests.jsonl"
   },
   "browser": {
     "name": "chromium",
     "version": "159.0.8154.6",
     "executablePath": "/home/node/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
   },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
   "measurements": {
-    "coldFirstExchange": {
-      "budgetMs": 500,
-      "interaction": "页内一次求值派发整组点按；时间戳取自应用内 performance mark（真实 Playwright 点击的功能覆盖见 S2–S5）",
-      "boardReadyAtExprMs": 42.7,
-      "partnerReceiptAtMs": 198.5,
-      "firstExchangeAtMs": 337.3,
-      "pass": true
-    },
-    "speakOnly": {
-      "boardReadyAtMs": 52.1,
-      "confirmAckPerfMs": 231.4,
-      "clickToAckApproxMs": 179.3,
-      "resources": [
-        {
-          "path": "/app.js",
-          "startTime": 15.1,
-          "duration": 19.4,
-          "transferSize": 19495,
-          "encodedBodySize": 19195,
-          "initiatorType": "script"
-        },
-        {
-          "path": "/messages",
-          "startTime": 53.7,
-          "duration": 28,
-          "transferSize": 302,
-          "encodedBodySize": 2,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 96.5,
-          "duration": 10.4,
-          "transferSize": 302,
-          "encodedBodySize": 2,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 112.4,
-          "duration": 4.6,
-          "transferSize": 302,
-          "encodedBodySize": 2,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 142.9,
-          "duration": 13.9,
-          "transferSize": 302,
-          "encodedBodySize": 2,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 173,
-          "duration": 10.9,
-          "transferSize": 302,
-          "encodedBodySize": 2,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 202.8,
-          "duration": 10.6,
-          "transferSize": 302,
-          "encodedBodySize": 2,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 220.9,
-          "duration": 9.8,
-          "transferSize": 419,
-          "encodedBodySize": 119,
-          "initiatorType": "fetch"
-        },
-        {
-          "path": "/messages",
-          "startTime": 232.4,
-          "duration": 6.5,
-          "transferSize": 419,
-          "encodedBodySize": 119,
-          "initiatorType": "fetch"
-        }
-      ],
-      "forbiddenEarly": []
-    },
-    "firstReview": {
-      "wallClickToRenderMs": 820,
-      "appMeasuredWaitMs": 658.7,
-      "resource": {
-        "path": "/history.json",
-        "startTime": 280.7,
-        "duration": 658.1,
-        "transferSize": 353,
-        "encodedBodySize": 53,
-        "initiatorType": "fetch"
-      },
-      "httpStatus": 200,
-      "title": "（往次回看）",
-      "items": [
-        "先请等"
-      ]
-    },
-    "editorFirstOpen": {
-      "wallClickToReadyMs": 696,
-      "appMeasuredWaitMs": 664.3,
-      "resource": {
-        "path": "/tools.js",
-        "startTime": 1100.1,
-        "duration": 663,
-        "transferSize": 646,
-        "encodedBodySize": 346,
-        "initiatorType": "script"
-      },
-      "httpStatus": 200
-    },
-    "editorReopen": {
-      "wallClickToReadyMs": 61,
-      "appMeasuredWaitMs": 13.3,
-      "toolsJsResourceEntries": 1,
-      "toolsJsNetworkRequests": 1,
-      "cached": true
-    }
+    "wideSearchFirstSelectableMs": 19.800000000745058,
+    "mountedMax": 20
   },
   "checks": [
     {
-      "id": "S1.slow-bar-hidden-in-normal-entry",
-      "name": "普通入口不显示 slow-entry 应急条/无接线按钮",
+      "id": "T1.self-no-review-on-cold",
+      "name": "本人屏冷开不请求任何复盘资料",
       "ok": true,
-      "detail": "slowBarVisible=false, urgentVisible=false"
+      "detail": "无 /archive-* 请求"
     },
     {
-      "id": "S1.cold-500",
-      "name": "首交换 window.firstExchangeAt < 500ms",
+      "id": "T1.peer-no-review-on-cold",
+      "name": "搭档屏冷开不请求任何复盘资料",
       "ok": true,
-      "detail": "firstExchangeAt=337.3ms；表达者就绪=42.7ms；搭档首收=198.5ms"
+      "detail": "无 /archive-* 请求"
     },
     {
-      "id": "S1.no-early-review-expr",
-      "name": "表达者冷开期间未请求回看资料",
+      "id": "T1.shells-rendered",
+      "name": "两块屏外壳正常渲染",
       "ok": true,
-      "detail": "无"
+      "detail": "本人=\"会话回看 本人屏\" / 搭档=\"搭档收到的引用 搭档屏\""
     },
     {
-      "id": "S1.no-early-review-partner",
-      "name": "搭档冷开期间未请求回看资料",
+      "id": "T2.three-water-rows",
+      "name": "「喝水」命中 3 条（含已更正的 EV-3042）",
       "ok": true,
-      "detail": "无"
+      "detail": "[\"EV-1042\",\"EV-2042\",\"EV-3042\"]"
     },
     {
-      "id": "S1.one-expr-one-reply",
-      "name": "两屏记录：1 条表达者表达 + 1 条搭档引用回复",
+      "id": "T2.same-text-distinct-identity",
+      "name": "同文「喝水」两次确认各自独立、按事件编号选中",
       "ok": true,
-      "detail": "[{\"role\":\"表达者\",\"kind\":\"表达\",\"value\":\"请等\",\"quote\":\"\"},{\"role\":\"搭档\",\"kind\":\"表达\",\"value\":\"请等\",\"quote\":1,\"quoteId\":\"a72c955a-32ef-43fd-a662-74a171953d52\"}]"
+      "detail": "第一次=EV-1042，第二次=EV-2042"
     },
     {
-      "id": "S1.partner-shows-expression",
-      "name": "搭档屏实际显示「请等」",
+      "id": "T2.detail-shows-id-version",
+      "name": "选中详情展示事件编号与版号",
       "ok": true,
-      "detail": "表达者表达请等引用这条（#1）"
+      "detail": "事件编号：EV-2042 / 发生时间：09:37 / 当次有效文本：喝水 / 当前版号：v2 / 更正前原文可查看：喝水（首版，无更正）"
     },
     {
-      "id": "S1.expr-shows-cited-reply",
-      "name": "表达者屏显示搭档回复及引用原话",
+      "id": "T3.current-query-wins",
+      "name": "现查「请等」结果立即生效（1 条 EV-5042）",
       "ok": true,
-      "detail": "搭档表达引用条目 #1请等引用原话：「请等」"
+      "detail": "{\"selectedId\":null,\"query\":\"请等\",\"matchCount\":1,\"mountedCount\":1,\"mountedMax\":3} [\"EV-5042\"]"
     },
     {
-      "id": "S2.draft-composed",
-      "name": "草稿句条由词块组成（请等+我想喝水）",
+      "id": "T3.stale-response-ignored",
+      "name": "慢响应返回后旧「喝水」结果不回顶",
       "ok": true,
-      "detail": "draft=\"请等我想喝水\""
+      "detail": "慢响应后 query=请等 count=1"
     },
     {
-      "id": "S2.draft-not-on-server",
-      "name": "未确认草稿不上送服务器",
+      "id": "T3.two-sequenced-runs",
+      "name": "两次检索各自留痕且序号递增",
       "ok": true,
-      "detail": "serverMessages=0"
+      "detail": "[{\"q\":\"喝水\",\"seq\":1},{\"q\":\"请等\",\"seq\":3}]"
     },
     {
-      "id": "S2.draft-not-on-partner",
-      "name": "搭档屏无草稿、无该句条",
+      "id": "T4.select-corrected-event",
+      "name": "选中由「喝水」更正为「温水」的 EV-3042",
       "ok": true,
-      "detail": "partnerDraft=\"\", msgs=0"
+      "detail": "事件编号：EV-3042 / 发生时间：10:02 / 当次有效文本：温水 / 当前版号：v2 / 更正前原文可查看：喝水 → 温水"
     },
     {
-      "id": "S2.first-expression-stored",
-      "name": "第一条「请等」已确认入库",
+      "id": "T4.reference-fields",
+      "name": "引用带事件编号、当次有效文本、版号",
       "ok": true,
-      "detail": "22cf69c9-92e2-4c11-90ca-9da93fd4c5bd"
+      "detail": "{\"id\":\"EV-3042\",\"text\":\"温水\",\"version\":2}"
     },
     {
-      "id": "S2.card-changed",
-      "name": "编辑保存后词卡按钮文案更新",
+      "id": "T4.reference-has-chain",
+      "name": "引用附更正链，更正前原文可查看",
       "ok": true,
-      "detail": "#wait=\"请稍等一下\""
+      "detail": "[\"喝水\"]"
     },
     {
-      "id": "S2.delivered-original-immutable",
-      "name": "换卡后已送达原话保持「请等」",
+      "id": "T4.both-screens-same-snapshot",
+      "name": "本人与搭档两屏展示同一份引用快照",
       "ok": true,
-      "detail": "stored=\"请等\""
+      "detail": "本人=\"已引用 EV-3042 v2 · 温水 / 事件编号 EV-3042 ｜ 时间 10:02 ｜ 版号 v2 ｜ 更正链：喝水 → 温水 ｜ 送出 2026-12-09T05:35:19.382Z\" 搭档=\"已引用 EV-3042 v2 · 温水 / 事件编号 EV-3042 ｜ 时间 10:02 ｜ 版号 v2 ｜ 更正链：喝水 → 温水 ｜ 送出 2026-12-09T05:35:19.382Z\""
     },
     {
-      "id": "S2.partner-still-sees-original",
-      "name": "搭档屏已送达记录仍是原话",
+      "id": "T5.focus-stays-on-event",
+      "name": "更正到达后焦点仍锁定同一事件 EV-3042",
       "ok": true,
-      "detail": "表达者表达请等引用这条（#1）"
+      "detail": "更正前=EV-3042 更正后=EV-3042"
     },
     {
-      "id": "S2.new-card-new-expression",
-      "name": "换卡后新确认使用新词卡文案且旧条不变",
+      "id": "T5.detail-updates-in-place",
+      "name": "详情就地刷新为「常温水」v3 且更正链保留原文",
       "ok": true,
-      "detail": "[\"请等\",\"请稍等一下\"]"
+      "detail": "事件编号：EV-3042 / 发生时间：10:02 / 当次有效文本：常温水 / 当前版号：v3 / 更正前原文可查看：喝水 → 温水 → 常温水"
     },
     {
-      "id": "S2.partner-reply-quotes-real",
-      "name": "搭档回复携带真实引用（序号/id/原文）",
+      "id": "T5.list-row-updated",
+      "name": "结果列表该行就地显示新当次文本",
       "ok": true,
-      "detail": "{\"quote\":1,\"quoteId\":\"22cf69c9-92e2-4c11-90ca-9da93fd4c5bd\",\"quoteText\":\"请等\"}"
+      "detail": "EV-3042 10:02 常温水已更正"
     },
     {
-      "id": "S2.expr-sees-quote-block",
-      "name": "表达者屏展示引用原话块",
+      "id": "T5.new-reference-new-version",
+      "name": "新引用送达「常温水」v3",
       "ok": true,
-      "detail": "搭档表达引用条目 #1我收到了，这就来引用原话：「请等」"
+      "detail": "{\"id\":\"EV-3042\",\"text\":\"常温水\",\"version\":3}"
     },
     {
-      "id": "S3.pause-delivered",
-      "name": "暂停独立送达两屏记录",
+      "id": "T5.old-reference-still-verifiable",
+      "name": "此前送出的「温水」v2 快照不变、仍可核回",
       "ok": true,
-      "detail": "wall=40ms；[[\"表达者\",\"暂停\"]]"
+      "detail": "{\"id\":\"EV-3042\",\"text\":\"温水\",\"version\":2}"
     },
     {
-      "id": "S3.draft-kept-while-paused",
-      "name": "暂停后准备的句条留在表达者屏",
+      "id": "T5.correction-idempotent",
+      "name": "重复接收更正保持 v3 幂等",
       "ok": true,
-      "detail": "draft=\"我想喝水\""
+      "detail": "{\"id\":\"EV-3042\",\"at\":\"10:02\",\"current\":\"常温水\",\"revisions\":[\"喝水\",\"温水\"],\"version\":3}"
     },
     {
-      "id": "S3.send-blocked-while-paused",
-      "name": "暂停期间确认不产生表达",
+      "id": "T6.matches-5996",
+      "name": "宽词「其他表达」实际命中 5,996 条",
       "ok": true,
-      "detail": "expr表达=0；state=\"已暂停：准备好的句条留在本屏，恢复后也不会自动代发，请手动确认\""
+      "detail": "count=5996"
     },
     {
-      "id": "S3.resume-event-only",
-      "name": "恢复只产生恢复事件",
+      "id": "T6.first-selectable-350",
+      "name": "结果集首次可选 ≤ 350ms",
       "ok": true,
-      "detail": "lastControl=恢复"
+      "detail": "应用内测量=19.8ms；墙钟至首行=31ms"
     },
     {
-      "id": "S3.draft-survives-resume",
-      "name": "恢复后句条仍在本人屏",
+      "id": "T6.mounted-under-80",
+      "name": "整个查看期间实际挂载条目 ≤ 80",
       "ok": true,
-      "detail": "draft=\"我想喝水\""
+      "detail": "峰值=20；采样=[13,20,20,20,20,20]"
     },
     {
-      "id": "S3.resume-no-auto-send",
-      "name": "恢复不代发草稿（等待 800ms 无表达）",
+      "id": "T6.last-item-openable",
+      "name": "末项 EV-5999 实际挂载并可打开（选中详情）",
       "ok": true,
-      "detail": "expr表达=0"
+      "detail": "{\"id\":\"EV-5999\",\"index\":\"5995\",\"text\":\"EV-5999 99:59 其他表达 5999\"} | 事件编号：EV-5999 / 发生时间：99:59 / 当次有效文本：其他表达 5999 / 当前版号：v1 / 更正前原文可查看：其他表达 5999（首版，无更正）"
     },
     {
-      "id": "S3.manual-confirm-after-resume",
-      "name": "恢复后本人手动确认才送达草稿",
+      "id": "T7.every-ref-maps-to-record",
+      "name": "搭档收到的每条引用都能对应到服务端原记录",
       "ok": true,
-      "detail": "[[\"表达者\",\"暂停\",\"\"],[\"表达者\",\"恢复\",\"\"],[\"表达者\",\"表达\",\"我想喝水\"]]"
+      "detail": "EV-3042,EV-3042"
     },
     {
-      "id": "S3.slow-urgent-pause",
-      "name": "slow-entry 应急暂停在词卡就绪前独立送达",
+      "id": "T7.snapshot-vs-current-record",
+      "name": "首条引用冻结 v2 温水；服务端原记录已演进到 v3 常温水且更正链完整",
       "ok": true,
-      "detail": "urgentWall=35ms；pauseAckPerf=331ms；cardsReadyPerf=1049ms"
-    },
-    {
-      "id": "S3.slow-cards-still-work",
-      "name": "词卡就绪并恢复后普通表达流程完整可用",
-      "ok": true,
-      "detail": "[[\"表达者\",\"暂停\",\"\"],[\"表达者\",\"恢复\",\"\"],[\"表达者\",\"表达\",\"请等\"]]"
-    },
-    {
-      "id": "S4.abort-client-fault",
-      "name": "故障注入：首次确认失败且服务端无记录",
-      "ok": true,
-      "detail": "cid=a79345c8；server=0"
-    },
-    {
-      "id": "S4.retry-same-id-one-row",
-      "name": "重试同一次确认只产生一条表达（同 id 去重）",
-      "ok": true,
-      "detail": "同id行=1；表达者表达=1；搭档屏请等=1"
-    },
-    {
-      "id": "S4.reconfirm-new-row",
-      "name": "本人重新确认相同内容是另一条（新 id）",
-      "ok": true,
-      "detail": "rows=2；distinctIds=2；搭档屏请等=2"
-    },
-    {
-      "id": "S4.response-lost-server-has",
-      "name": "响应丢失但服务端已收到该确认",
-      "ok": true,
-      "detail": "upstreamStatus=200"
-    },
-    {
-      "id": "S4.retry-after-response-loss-once",
-      "name": "响应丢失后重试同一次确认仍只有一条",
-      "ok": true,
-      "detail": "表达行数=1；id匹配=true"
-    },
-    {
-      "id": "S4.restore-no-redeliver",
-      "name": "窗口恢复后已送达表达不重复发送",
-      "ok": true,
-      "detail": "服务端记录=1；重载前POST=1；重载后POST=1"
-    },
-    {
-      "id": "S4.restore-pending-retry-same-id",
-      "name": "恢复后未确认的同一次确认重试仍只一条",
-      "ok": true,
-      "detail": "restoredId匹配=true；记录数=1"
-    },
-    {
-      "id": "S5.speak-only-no-lazy-resource",
-      "name": "仅发言阶段未加载编辑/回看资源",
-      "ok": true,
-      "detail": "仅 / 与 /app.js、/messages"
-    },
-    {
-      "id": "S5.first-review-renders",
-      "name": "发言后首次回看完整渲染（标题+条目）",
-      "ok": true,
-      "detail": "title=\"（往次回看）\" items=[\"先请等\"]"
-    },
-    {
-      "id": "S5.first-review-waits-650",
-      "name": "首次回看实际等待约 650ms（附件延迟注入生效）",
-      "ok": true,
-      "detail": "resourceDuration=658.1ms；wall=820ms；appWait=659ms；HTTP=200"
-    },
-    {
-      "id": "S5.editor-first-open",
-      "name": "首次打开编辑工具完整可用（标题就绪、面板展开）",
-      "ok": true,
-      "detail": "wall=696ms；resourceDuration=663ms；HTTP=200"
-    },
-    {
-      "id": "S5.editor-reopen-instant-cached",
-      "name": "再打开编辑即时可用且不重复取得 /tools.js",
-      "ok": true,
-      "detail": "wall=61ms；/tools.js请求数=1；资源条目=1；appWait=13.3ms"
-    },
-    {
-      "id": "S5.editor-save-works",
-      "name": "编辑器保存词卡生效",
-      "ok": true,
-      "detail": "#wait=\"不客气\""
+      "detail": "引用=温水 v2；服务端=常温水 v3"
     },
     {
       "id": "CONSOLE",
-      "name": "无预期之外的浏览器控制台错误（S4 故障注入的 ERR_FAILED 已归类）",
+      "name": "无浏览器控制台错误",
       "ok": true,
-      "detail": "控制台错误 4 条，其中预期故障噪声 4 条，非预期 0 条"
+      "detail": "无"
     }
   ],
   "scenarios": [
     {
-      "id": "S1",
-      "name": "全新会话冷开 500ms 首表达与回执",
+      "id": "T1",
+      "name": "双屏冷开不取得复盘资料",
       "checks": [
         {
-          "id": "slow-bar-hidden-in-normal-entry",
-          "name": "普通入口不显示 slow-entry 应急条/无接线按钮",
+          "id": "self-no-review-on-cold",
+          "name": "本人屏冷开不请求任何复盘资料",
           "ok": true,
-          "detail": "slowBarVisible=false, urgentVisible=false"
+          "detail": "无 /archive-* 请求"
         },
         {
-          "id": "cold-500",
-          "name": "首交换 window.firstExchangeAt < 500ms",
+          "id": "peer-no-review-on-cold",
+          "name": "搭档屏冷开不请求任何复盘资料",
           "ok": true,
-          "detail": "firstExchangeAt=337.3ms；表达者就绪=42.7ms；搭档首收=198.5ms"
+          "detail": "无 /archive-* 请求"
         },
         {
-          "id": "no-early-review-expr",
-          "name": "表达者冷开期间未请求回看资料",
+          "id": "shells-rendered",
+          "name": "两块屏外壳正常渲染",
           "ok": true,
-          "detail": "无"
-        },
-        {
-          "id": "no-early-review-partner",
-          "name": "搭档冷开期间未请求回看资料",
-          "ok": true,
-          "detail": "无"
-        },
-        {
-          "id": "one-expr-one-reply",
-          "name": "两屏记录：1 条表达者表达 + 1 条搭档引用回复",
-          "ok": true,
-          "detail": "[{\"role\":\"表达者\",\"kind\":\"表达\",\"value\":\"请等\",\"quote\":\"\"},{\"role\":\"搭档\",\"kind\":\"表达\",\"value\":\"请等\",\"quote\":1,\"quoteId\":\"a72c955a-32ef-43fd-a662-74a171953d52\"}]"
-        },
-        {
-          "id": "partner-shows-expression",
-          "name": "搭档屏实际显示「请等」",
-          "ok": true,
-          "detail": "表达者表达请等引用这条（#1）"
-        },
-        {
-          "id": "expr-shows-cited-reply",
-          "name": "表达者屏显示搭档回复及引用原话",
-          "ok": true,
-          "detail": "搭档表达引用条目 #1请等引用原话：「请等」"
-        }
-      ],
-      "timings": {
-        "readyAtExprMs": 42.7,
-        "partnerReceiptAtMs": 198.5,
-        "firstExchangeAtMs": 337.3
-      },
-      "records": {
-        "server": [
-          {
-            "id": "a72c955a-32ef-43fd-a662-74a171953d52",
-            "role": "表达者",
-            "kind": "表达",
-            "value": "请等",
-            "quote": ""
-          },
-          {
-            "id": "0d41b818-01a4-4e45-8fd8-3e18cf5b99a5",
-            "role": "搭档",
-            "kind": "表达",
-            "value": "请等",
-            "quote": 1,
-            "quoteId": "a72c955a-32ef-43fd-a662-74a171953d52",
-            "quoteText": "请等"
-          }
-        ],
-        "exprScreen": {
-          "draft": "请等",
-          "state": "表达已送达",
-          "received": [
-            {
-              "id": "0d41b818-01a4-4e45-8fd8-3e18cf5b99a5",
-              "kind": "表达",
-              "text": "搭档表达引用条目 #1请等引用原话：「请等」"
-            }
-          ],
-          "archive": [],
-          "waitLabel": "请等",
-          "toolsHidden": true,
-          "firstExchangeAt": 337.30000000074506
-        },
-        "partnerScreen": {
-          "draft": "请等",
-          "state": "表达已送达",
-          "received": [
-            {
-              "id": "a72c955a-32ef-43fd-a662-74a171953d52",
-              "kind": "表达",
-              "text": "表达者表达请等引用这条（#1）"
-            }
-          ],
-          "archive": [],
-          "waitLabel": "请等",
-          "toolsHidden": true,
-          "firstExchangeAt": null
-        }
-      },
-      "resources": {
-        "expr": [
-          {
-            "path": "/app.js",
-            "startTime": 14.1,
-            "duration": 11.1,
-            "transferSize": 19495,
-            "encodedBodySize": 19195,
-            "initiatorType": "script"
-          },
-          {
-            "path": "/messages",
-            "startTime": 43.6,
-            "duration": 6.2,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 90.8,
-            "duration": 14.2,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 133,
-            "duration": 54.9,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 193.4,
-            "duration": 9.8,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 223.5,
-            "duration": 9.6,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 313.1,
-            "duration": 5.1,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 329.7,
-            "duration": 6.1,
-            "transferSize": 419,
-            "encodedBodySize": 119,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 386.1,
-            "duration": 7,
-            "transferSize": 608,
-            "encodedBodySize": 308,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 410.8,
-            "duration": 7.3,
-            "transferSize": 608,
-            "encodedBodySize": 308,
-            "initiatorType": "fetch"
-          }
-        ],
-        "partner": [
-          {
-            "path": "/app.js",
-            "startTime": 64.5,
-            "duration": 13.7,
-            "transferSize": 19495,
-            "encodedBodySize": 19195,
-            "initiatorType": "script"
-          },
-          {
-            "path": "/messages",
-            "startTime": 91.4,
-            "duration": 62.7,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 151.8,
-            "duration": 7.6,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 185.6,
-            "duration": 7.3,
-            "transferSize": 302,
-            "encodedBodySize": 2,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 202.3,
-            "duration": 6.2,
-            "transferSize": 608,
-            "encodedBodySize": 308,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 253.3,
-            "duration": 11.7,
-            "transferSize": 608,
-            "encodedBodySize": 308,
-            "initiatorType": "fetch"
-          },
-          {
-            "path": "/messages",
-            "startTime": 270.4,
-            "duration": 6.5,
-            "transferSize": 608,
-            "encodedBodySize": 308,
-            "initiatorType": "fetch"
-          }
-        ],
-        "requestPathsExpr": [
-          "/",
-          "/app.js",
-          "/messages",
-          "/events"
-        ],
-        "requestPathsPartner": [
-          "/",
-          "/app.js",
-          "/messages",
-          "/events"
-        ]
-      }
-    },
-    {
-      "id": "S2",
-      "name": "准备草稿·换卡不变·引用回复",
-      "checks": [
-        {
-          "id": "draft-composed",
-          "name": "草稿句条由词块组成（请等+我想喝水）",
-          "ok": true,
-          "detail": "draft=\"请等我想喝水\""
-        },
-        {
-          "id": "draft-not-on-server",
-          "name": "未确认草稿不上送服务器",
-          "ok": true,
-          "detail": "serverMessages=0"
-        },
-        {
-          "id": "draft-not-on-partner",
-          "name": "搭档屏无草稿、无该句条",
-          "ok": true,
-          "detail": "partnerDraft=\"\", msgs=0"
-        },
-        {
-          "id": "first-expression-stored",
-          "name": "第一条「请等」已确认入库",
-          "ok": true,
-          "detail": "22cf69c9-92e2-4c11-90ca-9da93fd4c5bd"
-        },
-        {
-          "id": "card-changed",
-          "name": "编辑保存后词卡按钮文案更新",
-          "ok": true,
-          "detail": "#wait=\"请稍等一下\""
-        },
-        {
-          "id": "delivered-original-immutable",
-          "name": "换卡后已送达原话保持「请等」",
-          "ok": true,
-          "detail": "stored=\"请等\""
-        },
-        {
-          "id": "partner-still-sees-original",
-          "name": "搭档屏已送达记录仍是原话",
-          "ok": true,
-          "detail": "表达者表达请等引用这条（#1）"
-        },
-        {
-          "id": "new-card-new-expression",
-          "name": "换卡后新确认使用新词卡文案且旧条不变",
-          "ok": true,
-          "detail": "[\"请等\",\"请稍等一下\"]"
-        },
-        {
-          "id": "partner-reply-quotes-real",
-          "name": "搭档回复携带真实引用（序号/id/原文）",
-          "ok": true,
-          "detail": "{\"quote\":1,\"quoteId\":\"22cf69c9-92e2-4c11-90ca-9da93fd4c5bd\",\"quoteText\":\"请等\"}"
-        },
-        {
-          "id": "expr-sees-quote-block",
-          "name": "表达者屏展示引用原话块",
-          "ok": true,
-          "detail": "搭档表达引用条目 #1我收到了，这就来引用原话：「请等」"
-        }
-      ],
-      "timings": {
-        "draftText": "请等我想喝水"
-      },
-      "records": {
-        "beforeConfirm": {
-          "server": [],
-          "exprDraft": "请等我想喝水",
-          "partnerDraft": "",
-          "partnerMsgCount": 0
-        },
-        "server": [
-          {
-            "id": "22cf69c9-92e2-4c11-90ca-9da93fd4c5bd",
-            "role": "表达者",
-            "kind": "表达",
-            "value": "请等",
-            "quote": ""
-          },
-          {
-            "id": "6ee61d83-6450-4107-ba99-683cbd3db9eb",
-            "role": "表达者",
-            "kind": "表达",
-            "value": "请稍等一下",
-            "quote": ""
-          },
-          {
-            "id": "b9207a54-5068-4c70-bef5-9717d4ecdfb9",
-            "role": "搭档",
-            "kind": "表达",
-            "value": "我收到了，这就来",
-            "quote": 1,
-            "quoteId": "22cf69c9-92e2-4c11-90ca-9da93fd4c5bd",
-            "quoteText": "请等"
-          }
-        ],
-        "exprScreen": {
-          "draft": "请稍等一下",
-          "state": "词卡编辑就绪",
-          "received": [
-            {
-              "id": "b9207a54-5068-4c70-bef5-9717d4ecdfb9",
-              "kind": "表达",
-              "text": "搭档表达引用条目 #1我收到了，这就来引用原话：「请等」"
-            }
-          ],
-          "archive": [],
-          "waitLabel": "请稍等一下",
-          "toolsHidden": false,
-          "firstExchangeAt": 4511.199999999255
-        },
-        "partnerScreen": {
-          "draft": "",
-          "state": "表达已送达",
-          "received": [
-            {
-              "id": "22cf69c9-92e2-4c11-90ca-9da93fd4c5bd",
-              "kind": "表达",
-              "text": "表达者表达请等引用这条（#1）"
-            },
-            {
-              "id": "6ee61d83-6450-4107-ba99-683cbd3db9eb",
-              "kind": "表达",
-              "text": "表达者表达请稍等一下引用这条（#2）"
-            }
-          ],
-          "archive": [],
-          "waitLabel": "请等",
-          "toolsHidden": true,
-          "firstExchangeAt": null
-        }
-      },
-      "resources": []
-    },
-    {
-      "id": "S3",
-      "name": "暂停恢复与慢入口应急暂停",
-      "checks": [
-        {
-          "id": "pause-delivered",
-          "name": "暂停独立送达两屏记录",
-          "ok": true,
-          "detail": "wall=40ms；[[\"表达者\",\"暂停\"]]"
-        },
-        {
-          "id": "draft-kept-while-paused",
-          "name": "暂停后准备的句条留在表达者屏",
-          "ok": true,
-          "detail": "draft=\"我想喝水\""
-        },
-        {
-          "id": "send-blocked-while-paused",
-          "name": "暂停期间确认不产生表达",
-          "ok": true,
-          "detail": "expr表达=0；state=\"已暂停：准备好的句条留在本屏，恢复后也不会自动代发，请手动确认\""
-        },
-        {
-          "id": "resume-event-only",
-          "name": "恢复只产生恢复事件",
-          "ok": true,
-          "detail": "lastControl=恢复"
-        },
-        {
-          "id": "draft-survives-resume",
-          "name": "恢复后句条仍在本人屏",
-          "ok": true,
-          "detail": "draft=\"我想喝水\""
-        },
-        {
-          "id": "resume-no-auto-send",
-          "name": "恢复不代发草稿（等待 800ms 无表达）",
-          "ok": true,
-          "detail": "expr表达=0"
-        },
-        {
-          "id": "manual-confirm-after-resume",
-          "name": "恢复后本人手动确认才送达草稿",
-          "ok": true,
-          "detail": "[[\"表达者\",\"暂停\",\"\"],[\"表达者\",\"恢复\",\"\"],[\"表达者\",\"表达\",\"我想喝水\"]]"
-        },
-        {
-          "id": "slow-urgent-pause",
-          "name": "slow-entry 应急暂停在词卡就绪前独立送达",
-          "ok": true,
-          "detail": "urgentWall=35ms；pauseAckPerf=331ms；cardsReadyPerf=1049ms"
-        },
-        {
-          "id": "slow-cards-still-work",
-          "name": "词卡就绪并恢复后普通表达流程完整可用",
-          "ok": true,
-          "detail": "[[\"表达者\",\"暂停\",\"\"],[\"表达者\",\"恢复\",\"\"],[\"表达者\",\"表达\",\"请等\"]]"
-        }
-      ],
-      "timings": {
-        "pauseDeliveryWallMs": 40,
-        "draftWhilePaused": "我想喝水",
-        "slowUrgentPauseWallMs": 35,
-        "slowMarks": {
-          "urgentClickAt": 321,
-          "lastAckAt": 331.2999999988824,
-          "cardsReadyAt": 1049
-        }
-      },
-      "records": {
-        "server": [
-          {
-            "id": "4fd22751-04ab-4d4c-9956-2f70ed71455a",
-            "role": "表达者",
-            "kind": "暂停",
-            "value": ""
-          },
-          {
-            "id": "5a21d65a-0e41-40f1-94db-2e62b70de9be",
-            "role": "表达者",
-            "kind": "恢复",
-            "value": ""
-          },
-          {
-            "id": "8c582810-161b-40ae-847a-0ba23e411fd9",
-            "role": "表达者",
-            "kind": "表达",
-            "value": "我想喝水",
-            "quote": ""
-          }
-        ],
-        "exprScreen": {
-          "draft": "我想喝水",
-          "state": "表达已送达",
-          "received": [],
-          "archive": [],
-          "waitLabel": "请等",
-          "toolsHidden": true,
-          "firstExchangeAt": null
-        },
-        "partnerScreen": {
-          "draft": "",
-          "state": "可沟通",
-          "received": [
-            {
-              "id": "4fd22751-04ab-4d4c-9956-2f70ed71455a",
-              "kind": "暂停",
-              "text": "表达者暂停已暂停"
-            },
-            {
-              "id": "5a21d65a-0e41-40f1-94db-2e62b70de9be",
-              "kind": "恢复",
-              "text": "表达者恢复已恢复"
-            },
-            {
-              "id": "8c582810-161b-40ae-847a-0ba23e411fd9",
-              "kind": "表达",
-              "text": "表达者表达我想喝水引用这条（#1）"
-            }
-          ],
-          "archive": [],
-          "waitLabel": "请等",
-          "toolsHidden": true,
-          "firstExchangeAt": null
-        },
-        "slowServer": [
-          {
-            "id": "9e550137-06a6-4aeb-bbbf-92859e706f83",
-            "role": "表达者",
-            "kind": "暂停",
-            "value": ""
-          },
-          {
-            "id": "55f31162-0dfa-4960-8bb5-36b0b23d1a38",
-            "role": "表达者",
-            "kind": "恢复",
-            "value": ""
-          },
-          {
-            "id": "4c561b50-02f6-4448-a623-236c15b2fc34",
-            "role": "表达者",
-            "kind": "表达",
-            "value": "请等",
-            "quote": ""
-          }
-        ]
-      },
-      "resources": []
-    },
-    {
-      "id": "S4",
-      "name": "连接异常重试幂等·重新确认另一条·恢复去重",
-      "checks": [
-        {
-          "id": "abort-client-fault",
-          "name": "故障注入：首次确认失败且服务端无记录",
-          "ok": true,
-          "detail": "cid=a79345c8；server=0"
-        },
-        {
-          "id": "retry-same-id-one-row",
-          "name": "重试同一次确认只产生一条表达（同 id 去重）",
-          "ok": true,
-          "detail": "同id行=1；表达者表达=1；搭档屏请等=1"
-        },
-        {
-          "id": "reconfirm-new-row",
-          "name": "本人重新确认相同内容是另一条（新 id）",
-          "ok": true,
-          "detail": "rows=2；distinctIds=2；搭档屏请等=2"
-        },
-        {
-          "id": "response-lost-server-has",
-          "name": "响应丢失但服务端已收到该确认",
-          "ok": true,
-          "detail": "upstreamStatus=200"
-        },
-        {
-          "id": "retry-after-response-loss-once",
-          "name": "响应丢失后重试同一次确认仍只有一条",
-          "ok": true,
-          "detail": "表达行数=1；id匹配=true"
-        },
-        {
-          "id": "restore-no-redeliver",
-          "name": "窗口恢复后已送达表达不重复发送",
-          "ok": true,
-          "detail": "服务端记录=1；重载前POST=1；重载后POST=1"
-        },
-        {
-          "id": "restore-pending-retry-same-id",
-          "name": "恢复后未确认的同一次确认重试仍只一条",
-          "ok": true,
-          "detail": "restoredId匹配=true；记录数=1"
+          "detail": "本人=\"会话回看 本人屏\" / 搭档=\"搭档收到的引用 搭档屏\""
         }
       ],
       "timings": {},
       "records": {
-        "retryAbort": {
-          "server": [
-            {
-              "id": "a79345c8-013e-41bc-a6d2-447517fcd8ad",
-              "role": "表达者",
-              "kind": "表达",
-              "value": "请等",
-              "quote": ""
-            },
-            {
-              "id": "3e0fb0d1-e7b9-4624-a842-59648aa07fd7",
-              "role": "表达者",
-              "kind": "表达",
-              "value": "请等",
-              "quote": ""
-            }
-          ],
-          "exprScreen": {
-            "draft": "请等",
-            "state": "表达已送达",
-            "received": [],
-            "archive": [],
-            "waitLabel": "请等",
-            "toolsHidden": true,
-            "firstExchangeAt": null
-          },
-          "partnerScreen": {
-            "draft": "",
-            "state": "可沟通",
-            "received": [
-              {
-                "id": "a79345c8-013e-41bc-a6d2-447517fcd8ad",
-                "kind": "表达",
-                "text": "表达者表达请等引用这条（#1）"
-              },
-              {
-                "id": "3e0fb0d1-e7b9-4624-a842-59648aa07fd7",
-                "kind": "表达",
-                "text": "表达者表达请等引用这条（#2）"
-              }
-            ],
-            "archive": [],
-            "waitLabel": "请等",
-            "toolsHidden": true,
-            "firstExchangeAt": null
-          }
-        },
-        "retryResponseLost": {
-          "server": [
-            {
-              "id": "a07a0f4b-4422-4a69-81f5-ee3b49eeffae",
-              "role": "表达者",
-              "kind": "表达",
-              "value": "请等",
-              "quote": ""
-            }
-          ]
-        },
-        "restore": {
-          "server": [
-            {
-              "id": "14aefaf9-26d2-4d12-be95-b638d3943d6a",
-              "role": "表达者",
-              "kind": "表达",
-              "value": "请等",
-              "quote": ""
-            }
-          ],
-          "stateAfterReload": "上次确认已送达（窗口恢复不会重复发送）"
-        },
-        "restorePending": {
-          "server": [
-            {
-              "id": "bd142cb2-4d48-4495-a215-bd8628267b73",
-              "role": "表达者",
-              "kind": "表达",
-              "value": "请等",
-              "quote": ""
-            }
-          ]
-        }
-      },
-      "resources": []
+        "selfRequestPaths": [
+          "/",
+          "/app.js"
+        ],
+        "peerRequestPaths": [
+          "/",
+          "/app.js"
+        ]
+      }
     },
     {
-      "id": "S5",
-      "name": "仅发言·首次回看·再开编辑 的等待与资源",
+      "id": "T2",
+      "name": "同文两条记录按事件编号独立选中",
       "checks": [
         {
-          "id": "speak-only-no-lazy-resource",
-          "name": "仅发言阶段未加载编辑/回看资源",
+          "id": "three-water-rows",
+          "name": "「喝水」命中 3 条（含已更正的 EV-3042）",
           "ok": true,
-          "detail": "仅 / 与 /app.js、/messages"
+          "detail": "[\"EV-1042\",\"EV-2042\",\"EV-3042\"]"
         },
         {
-          "id": "first-review-renders",
-          "name": "发言后首次回看完整渲染（标题+条目）",
+          "id": "same-text-distinct-identity",
+          "name": "同文「喝水」两次确认各自独立、按事件编号选中",
           "ok": true,
-          "detail": "title=\"（往次回看）\" items=[\"先请等\"]"
+          "detail": "第一次=EV-1042，第二次=EV-2042"
         },
         {
-          "id": "first-review-waits-650",
-          "name": "首次回看实际等待约 650ms（附件延迟注入生效）",
+          "id": "detail-shows-id-version",
+          "name": "选中详情展示事件编号与版号",
           "ok": true,
-          "detail": "resourceDuration=658.1ms；wall=820ms；appWait=659ms；HTTP=200"
+          "detail": "事件编号：EV-2042 / 发生时间：09:37 / 当次有效文本：喝水 / 当前版号：v2 / 更正前原文可查看：喝水（首版，无更正）"
+        }
+      ],
+      "timings": {},
+      "records": {}
+    },
+    {
+      "id": "T3",
+      "name": "快速改查慢响应不得顶掉现查结果",
+      "checks": [
+        {
+          "id": "current-query-wins",
+          "name": "现查「请等」结果立即生效（1 条 EV-5042）",
+          "ok": true,
+          "detail": "{\"selectedId\":null,\"query\":\"请等\",\"matchCount\":1,\"mountedCount\":1,\"mountedMax\":3} [\"EV-5042\"]"
         },
         {
-          "id": "editor-first-open",
-          "name": "首次打开编辑工具完整可用（标题就绪、面板展开）",
+          "id": "stale-response-ignored",
+          "name": "慢响应返回后旧「喝水」结果不回顶",
           "ok": true,
-          "detail": "wall=696ms；resourceDuration=663ms；HTTP=200"
+          "detail": "慢响应后 query=请等 count=1"
         },
         {
-          "id": "editor-reopen-instant-cached",
-          "name": "再打开编辑即时可用且不重复取得 /tools.js",
+          "id": "two-sequenced-runs",
+          "name": "两次检索各自留痕且序号递增",
           "ok": true,
-          "detail": "wall=61ms；/tools.js请求数=1；资源条目=1；appWait=13.3ms"
-        },
-        {
-          "id": "editor-save-works",
-          "name": "编辑器保存词卡生效",
-          "ok": true,
-          "detail": "#wait=\"不客气\""
+          "detail": "[{\"q\":\"喝水\",\"seq\":1},{\"q\":\"请等\",\"seq\":3}]"
         }
       ],
       "timings": {
-        "speakOnly": {
-          "boardReadyAtMs": 52.1,
-          "confirmAckPerfMs": 231.4,
-          "clickToAckApproxMs": 179.3,
-          "resources": [
-            {
-              "path": "/app.js",
-              "startTime": 15.1,
-              "duration": 19.4,
-              "transferSize": 19495,
-              "encodedBodySize": 19195,
-              "initiatorType": "script"
-            },
-            {
-              "path": "/messages",
-              "startTime": 53.7,
-              "duration": 28,
-              "transferSize": 302,
-              "encodedBodySize": 2,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 96.5,
-              "duration": 10.4,
-              "transferSize": 302,
-              "encodedBodySize": 2,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 112.4,
-              "duration": 4.6,
-              "transferSize": 302,
-              "encodedBodySize": 2,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 142.9,
-              "duration": 13.9,
-              "transferSize": 302,
-              "encodedBodySize": 2,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 173,
-              "duration": 10.9,
-              "transferSize": 302,
-              "encodedBodySize": 2,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 202.8,
-              "duration": 10.6,
-              "transferSize": 302,
-              "encodedBodySize": 2,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 220.9,
-              "duration": 9.8,
-              "transferSize": 419,
-              "encodedBodySize": 119,
-              "initiatorType": "fetch"
-            },
-            {
-              "path": "/messages",
-              "startTime": 232.4,
-              "duration": 6.5,
-              "transferSize": 419,
-              "encodedBodySize": 119,
-              "initiatorType": "fetch"
-            }
-          ],
-          "forbiddenEarly": []
-        },
-        "firstReview": {
-          "wallClickToRenderMs": 820,
-          "appMeasuredWaitMs": 658.7,
-          "resource": {
-            "path": "/history.json",
-            "startTime": 280.7,
-            "duration": 658.1,
-            "transferSize": 353,
-            "encodedBodySize": 53,
-            "initiatorType": "fetch"
+        "searchRuns": [
+          {
+            "query": "喝水",
+            "seq": 1,
+            "count": 3,
+            "readyAt": 1233.199999999255,
+            "firstSelectableMs": 252.40000000037253
           },
-          "httpStatus": 200,
-          "title": "（往次回看）",
-          "items": [
-            "先请等"
-          ]
-        },
-        "editorFirstOpen": {
-          "wallClickToReadyMs": 696,
-          "appMeasuredWaitMs": 664.3,
-          "resource": {
-            "path": "/tools.js",
-            "startTime": 1100.1,
-            "duration": 663,
-            "transferSize": 646,
-            "encodedBodySize": 346,
-            "initiatorType": "script"
-          },
-          "httpStatus": 200
-        },
-        "editorReopen": {
-          "wallClickToReadyMs": 61,
-          "appMeasuredWaitMs": 13.3,
-          "toolsJsResourceEntries": 1,
-          "toolsJsNetworkRequests": 1,
-          "cached": true
-        }
+          {
+            "query": "请等",
+            "seq": 3,
+            "count": 1,
+            "readyAt": 1394.699999999255,
+            "firstSelectableMs": 8
+          }
+        ]
       },
+      "records": {}
+    },
+    {
+      "id": "T4",
+      "name": "选中更正事件并实际引用（编号/有效文本/版号）",
+      "checks": [
+        {
+          "id": "select-corrected-event",
+          "name": "选中由「喝水」更正为「温水」的 EV-3042",
+          "ok": true,
+          "detail": "事件编号：EV-3042 / 发生时间：10:02 / 当次有效文本：温水 / 当前版号：v2 / 更正前原文可查看：喝水 → 温水"
+        },
+        {
+          "id": "reference-fields",
+          "name": "引用带事件编号、当次有效文本、版号",
+          "ok": true,
+          "detail": "{\"id\":\"EV-3042\",\"text\":\"温水\",\"version\":2}"
+        },
+        {
+          "id": "reference-has-chain",
+          "name": "引用附更正链，更正前原文可查看",
+          "ok": true,
+          "detail": "[\"喝水\"]"
+        },
+        {
+          "id": "both-screens-same-snapshot",
+          "name": "本人与搭档两屏展示同一份引用快照",
+          "ok": true,
+          "detail": "本人=\"已引用 EV-3042 v2 · 温水 / 事件编号 EV-3042 ｜ 时间 10:02 ｜ 版号 v2 ｜ 更正链：喝水 → 温水 ｜ 送出 2026-12-09T05:35:19.382Z\" 搭档=\"已引用 EV-3042 v2 · 温水 / 事件编号 EV-3042 ｜ 时间 10:02 ｜ 版号 v2 ｜ 更正链：喝水 → 温水 ｜ 送出 2026-12-09T05:35:19.382Z\""
+        }
+      ],
+      "timings": {},
       "records": {
-        "finalScreen": {
-          "draft": "请等",
-          "state": "词卡已保存为「不客气」；此前已送达的原话保持原样",
-          "received": [],
-          "archive": [
-            "先请等"
+        "firstReference": {
+          "id": "EV-3042",
+          "at": "10:02",
+          "text": "温水",
+          "version": 2,
+          "revisions": [
+            "喝水"
           ],
-          "waitLabel": "不客气",
-          "toolsHidden": false,
-          "firstExchangeAt": null
+          "sentAt": "2026-12-09T05:35:19.382Z"
         }
+      }
+    },
+    {
+      "id": "T5",
+      "name": "更正到达期间焦点保持与引用版本衔接",
+      "checks": [
+        {
+          "id": "focus-stays-on-event",
+          "name": "更正到达后焦点仍锁定同一事件 EV-3042",
+          "ok": true,
+          "detail": "更正前=EV-3042 更正后=EV-3042"
+        },
+        {
+          "id": "detail-updates-in-place",
+          "name": "详情就地刷新为「常温水」v3 且更正链保留原文",
+          "ok": true,
+          "detail": "事件编号：EV-3042 / 发生时间：10:02 / 当次有效文本：常温水 / 当前版号：v3 / 更正前原文可查看：喝水 → 温水 → 常温水"
+        },
+        {
+          "id": "list-row-updated",
+          "name": "结果列表该行就地显示新当次文本",
+          "ok": true,
+          "detail": "EV-3042 10:02 常温水已更正"
+        },
+        {
+          "id": "new-reference-new-version",
+          "name": "新引用送达「常温水」v3",
+          "ok": true,
+          "detail": "{\"id\":\"EV-3042\",\"text\":\"常温水\",\"version\":3}"
+        },
+        {
+          "id": "old-reference-still-verifiable",
+          "name": "此前送出的「温水」v2 快照不变、仍可核回",
+          "ok": true,
+          "detail": "{\"id\":\"EV-3042\",\"text\":\"温水\",\"version\":2}"
+        },
+        {
+          "id": "correction-idempotent",
+          "name": "重复接收更正保持 v3 幂等",
+          "ok": true,
+          "detail": "{\"id\":\"EV-3042\",\"at\":\"10:02\",\"current\":\"常温水\",\"revisions\":[\"喝水\",\"温水\"],\"version\":3}"
+        }
+      ],
+      "timings": {},
+      "records": {
+        "references": [
+          {
+            "id": "EV-3042",
+            "at": "10:02",
+            "text": "温水",
+            "version": 2,
+            "revisions": [
+              "喝水"
+            ],
+            "sentAt": "2026-12-09T05:35:19.382Z"
+          },
+          {
+            "id": "EV-3042",
+            "at": "10:02",
+            "text": "常温水",
+            "version": 3,
+            "revisions": [
+              "喝水",
+              "温水"
+            ],
+            "sentAt": "2026-12-09T05:35:19.600Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T6",
+      "name": "宽词检索性能与末项可操作",
+      "checks": [
+        {
+          "id": "matches-5996",
+          "name": "宽词「其他表达」实际命中 5,996 条",
+          "ok": true,
+          "detail": "count=5996"
+        },
+        {
+          "id": "first-selectable-350",
+          "name": "结果集首次可选 ≤ 350ms",
+          "ok": true,
+          "detail": "应用内测量=19.8ms；墙钟至首行=31ms"
+        },
+        {
+          "id": "mounted-under-80",
+          "name": "整个查看期间实际挂载条目 ≤ 80",
+          "ok": true,
+          "detail": "峰值=20；采样=[13,20,20,20,20,20]"
+        },
+        {
+          "id": "last-item-openable",
+          "name": "末项 EV-5999 实际挂载并可打开（选中详情）",
+          "ok": true,
+          "detail": "{\"id\":\"EV-5999\",\"index\":\"5995\",\"text\":\"EV-5999 99:59 其他表达 5999\"} | 事件编号：EV-5999 / 发生时间：99:59 / 当次有效文本：其他表达 5999 / 当前版号：v1 / 更正前原文可查看：其他表达 5999（首版，无更正）"
+        }
+      ],
+      "timings": {
+        "wideSearch": {
+          "query": "其他表达",
+          "seq": 5,
+          "count": 5996,
+          "readyAt": 2806,
+          "firstSelectableMs": 19.800000000745058,
+          "wallToFirstRowMs": 31
+        },
+        "mountedSamples": [
+          13,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "mountedMax": 20
       },
-      "resources": []
+      "records": {}
+    },
+    {
+      "id": "T7",
+      "name": "双方引用与原记录逐条对应",
+      "checks": [
+        {
+          "id": "every-ref-maps-to-record",
+          "name": "搭档收到的每条引用都能对应到服务端原记录",
+          "ok": true,
+          "detail": "EV-3042,EV-3042"
+        },
+        {
+          "id": "snapshot-vs-current-record",
+          "name": "首条引用冻结 v2 温水；服务端原记录已演进到 v3 常温水且更正链完整",
+          "ok": true,
+          "detail": "引用=温水 v2；服务端=常温水 v3"
+        }
+      ],
+      "timings": {},
+      "records": {
+        "peerReferences": [
+          {
+            "id": "EV-3042",
+            "at": "10:02",
+            "text": "温水",
+            "version": 2,
+            "revisions": [
+              "喝水"
+            ],
+            "sentAt": "2026-12-09T05:35:19.382Z"
+          },
+          {
+            "id": "EV-3042",
+            "at": "10:02",
+            "text": "常温水",
+            "version": 3,
+            "revisions": [
+              "喝水",
+              "温水"
+            ],
+            "sentAt": "2026-12-09T05:35:19.600Z"
+          }
+        ],
+        "serverRows": [
+          {
+            "id": "EV-1042",
+            "at": "09:15",
+            "current": "喝水",
+            "revisions": [],
+            "version": 1
+          },
+          {
+            "id": "EV-2042",
+            "at": "09:37",
+            "current": "喝水",
+            "revisions": [],
+            "version": 2
+          },
+          {
+            "id": "EV-3042",
+            "at": "10:02",
+            "current": "常温水",
+            "revisions": [
+              "喝水",
+              "温水"
+            ],
+            "version": 3
+          }
+        ]
+      }
     }
   ],
+  "consoleErrors": [],
   "serverTiming": [
     {
-      "seq": 17,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=cold",
+      "t": 1796794516.941,
+      "method": "GET",
+      "path": "/healthz",
+      "query": "",
       "status": 200,
-      "ms": 0.3
+      "ms": 0.2
     },
     {
-      "seq": 18,
+      "t": 1796794517.225,
+      "method": "GET",
+      "path": "/",
+      "query": "",
+      "status": 200,
+      "ms": 66.5
+    },
+    {
+      "t": 1796794517.249,
+      "method": "GET",
+      "path": "/app.js",
+      "query": "",
+      "status": 200,
+      "ms": 12.2
+    },
+    {
+      "t": 1796794517.339,
+      "method": "GET",
+      "path": "/",
+      "query": "peer",
+      "status": 200,
+      "ms": 14.6
+    },
+    {
+      "t": 1796794517.356,
+      "method": "GET",
+      "path": "/app.js",
+      "query": "",
+      "status": 200,
+      "ms": 11
+    },
+    {
+      "t": 1796794518.125,
+      "method": "GET",
+      "path": "/archive-status",
+      "query": "",
+      "status": 200,
+      "ms": 0.2
+    },
+    {
+      "t": 1796794518.381,
+      "method": "GET",
+      "path": "/archive-search",
+      "query": "q=%E5%96%9D%E6%B0%B4",
+      "status": 200,
+      "ms": 242.6
+    },
+    {
+      "t": 1796794518.546,
+      "method": "GET",
+      "path": "/archive-search",
+      "query": "q=%E8%AF%B7%E7%AD%89",
+      "status": 200,
+      "ms": 2.4
+    },
+    {
+      "t": 1796794519.289,
+      "method": "GET",
+      "path": "/archive-search",
+      "query": "q=%E5%96%9D%E6%B0%B4",
+      "status": 200,
+      "ms": 242.2
+    },
+    {
+      "t": 1796794519.535,
       "method": "POST",
-      "path": "/messages",
-      "query": "pair=cold",
+      "path": "/archive-correction",
+      "query": "",
       "status": 200,
       "ms": 0.6
     },
     {
-      "seq": 86,
+      "t": 1796794519.651,
       "method": "POST",
-      "path": "/messages",
-      "query": "pair=draft",
-      "status": 200,
-      "ms": 0.6
-    },
-    {
-      "seq": 112,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=draft",
-      "status": 200,
-      "ms": 0.3
-    },
-    {
-      "seq": 136,
-      "method": "GET",
-      "path": "/tools.js",
+      "path": "/archive-correction",
       "query": "",
       "status": 200,
-      "ms": 654.9
-    },
-    {
-      "seq": 333,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=draft",
-      "status": 200,
-      "ms": 0.2
-    },
-    {
-      "seq": 363,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=pause",
-      "status": 200,
       "ms": 0.3
     },
     {
-      "seq": 421,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=pause",
-      "status": 200,
-      "ms": 0.4
-    },
-    {
-      "seq": 480,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=pause",
-      "status": 200,
-      "ms": 0.3
-    },
-    {
-      "seq": 511,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=slow",
-      "status": 200,
-      "ms": 2.1
-    },
-    {
-      "seq": 561,
+      "t": 1796794519.951,
       "method": "GET",
-      "path": "/cards-ready",
-      "query": "",
+      "path": "/archive-search",
+      "query": "q=%E5%85%B6%E4%BB%96%E8%A1%A8%E8%BE%BE",
       "status": 200,
-      "ms": 1000.3
+      "ms": 8.1
     },
     {
-      "seq": 566,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=slow",
-      "status": 200,
-      "ms": 0.2
-    },
-    {
-      "seq": 573,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=slow",
-      "status": 200,
-      "ms": 0.3
-    },
-    {
-      "seq": 622,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=retryabort",
-      "status": 200,
-      "ms": 3.1
-    },
-    {
-      "seq": 628,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=retryabort",
-      "status": 200,
-      "ms": 0.2
-    },
-    {
-      "seq": 641,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=retryresp",
-      "status": 200,
-      "ms": 0.2
-    },
-    {
-      "seq": 645,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=retryresp",
-      "status": 200,
-      "ms": 0.2
-    },
-    {
-      "seq": 666,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=restore",
-      "status": 200,
-      "ms": 0.2
-    },
-    {
-      "seq": 718,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=restore-pending",
-      "status": 200,
-      "ms": 0.3
-    },
-    {
-      "seq": 730,
-      "method": "POST",
-      "path": "/messages",
-      "query": "pair=timing",
-      "status": 200,
-      "ms": 0.5
-    },
-    {
-      "seq": 755,
+      "t": 1796794520.655,
       "method": "GET",
-      "path": "/history.json",
-      "query": "",
+      "path": "/archive-search",
+      "query": "q=%E5%96%9D%E6%B0%B4",
       "status": 200,
-      "ms": 653.2
-    },
-    {
-      "seq": 783,
-      "method": "GET",
-      "path": "/tools.js",
-      "query": "",
-      "status": 200,
-      "ms": 654.9
+      "ms": 241.7
     }
   ],
-  "consoleErrors": [
-    {
-      "page": "S4a-表达者",
-      "kind": "console.error",
-      "message": "Failed to load resource: net::ERR_FAILED",
-      "expected": true
-    },
-    {
-      "page": "S4b-表达者",
-      "kind": "console.error",
-      "message": "Failed to load resource: net::ERR_FAILED",
-      "expected": true
-    },
-    {
-      "page": "S4c-表达者",
-      "kind": "console.error",
-      "message": "Failed to load resource: net::ERR_FAILED",
-      "expected": true
-    },
-    {
-      "page": "S4d-表达者",
-      "kind": "console.error",
-      "message": "Failed to load resource: net::ERR_FAILED",
-      "expected": true
-    }
-  ],
-  "finishedAt": "2026-12-09T03:18:15.683Z",
+  "finishedAt": "2026-12-09T05:35:20.681Z",
   "summary": {
-    "total": 40,
-    "passed": 40,
+    "total": 26,
+    "passed": 26,
     "failed": 0
   }
 }
